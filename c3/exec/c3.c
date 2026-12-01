@@ -64,8 +64,15 @@
 #define ASMBNAME "c3-as"
 #define LINKNAME "c3-ld"
 #else
+#ifdef WDEV
+/* wdev's assembler and linker, which take rma's and rlink's command
+   lines and write the same ROF (c3/wdev/README.md) */
+#define ASMBNAME "was"
+#define LINKNAME "wlink"
+#else
 #define ASMBNAME "rma"
 #define LINKNAME "rlink"
+#endif
 #endif
 
 #ifdef UNIX
